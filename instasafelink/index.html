@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>InstaSafeLink</title>
+<style>
+  body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+  input { width: 100%; padding: 8px; font-size: 16px; }
+  button { padding: 10px 20px; margin-top: 10px; font-size: 16px; }
+  #result { margin-top: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+  <h1>InstaSafeLink</h1>
+  <p>InstagramのURLを貼り付けて、不要なパラメータを除去します。</p>
+  <input type="text" id="inputUrl" placeholder="Instagramリンクをここに貼ってね" />
+  <button id="convertBtn">変換する</button>
+  <div id="result"></div>
+
+  <script>
+    function sanitizeInstagramUrl(input) {
+      try {
+        const url = new URL(input);
+        return url.origin + url.pathname;
+      } catch {
+        return null;
+      }
+    }
+
+    const btn = document.getElementById('convertBtn');
+    const input = document.getElementById('inputUrl');
+    const resultDiv = document.getElementById('result');
+
+    btn.addEventListener('click', () => {
+      const inputUrl = input.value.trim();
+      const safeUrl = sanitizeInstagramUrl(inputUrl);
+      if (safeUrl) {
+        resultDiv.innerHTML = `<p>安全なURLはこちら：</p><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`;
+      } else {
+        resultDiv.textContent = '有効なURLを入力してください。';
+      }
+    });
+  </script>
+</body>
+</html>
